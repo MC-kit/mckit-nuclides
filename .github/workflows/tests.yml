@@ -101,7 +101,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: |
             **/uv.lock
-            **/pyproject.toml      
+            **/pyproject.toml
 
       - name: 🐍 Install the project
         run: |
@@ -115,6 +115,7 @@ jobs:
   tests:
     name: "Python ${{ matrix.python-version }} on ${{ matrix.os }}"
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
@@ -126,9 +127,20 @@ jobs:
           - 3.14+freethreaded
           - 3.15
           - 3.15+freethreaded
-        include: 
+        experimental: [ false ]
+        include:
           - os: windows-latest
-            python-version: '3.15'  # Windows runner is too slow
+            python-version: '3.15'
+            experimental: false
+          - os: macos-26-intel
+            python-version: '3.15'
+            experimental: false
+          - os: macos-latest
+            python-version: '3.15'  # macos-latest runner is often not available
+            experimental: true
+          - os: ubuntu-latest
+            python-version: '3.16'
+            experimental: true
 
     steps:
 
@@ -144,7 +156,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: |
             **/uv.lock
-            **/pyproject.toml      
+            **/pyproject.toml
 
       - name: 🐍 Install the project
         run: uv sync --all-extras --no-dev --group test
