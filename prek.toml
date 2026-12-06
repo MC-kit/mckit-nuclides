@@ -106,6 +106,7 @@ hooks = [
   },
   {
     id = "ruff-format",
+    stage_fixed = true
     # exclude = "^notebooks|^extern|ipynb$"
   }
 ]
