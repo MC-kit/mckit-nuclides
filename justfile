@@ -17,10 +17,11 @@ alias c := check
 set dotenv-load
 
 default_python := "3.15"
-TITLE := `uv version`
-VERSION := `uv version --short`
+export TITLE := `uv version`
+export VERSION := `uv version --short`
 log := "warn"
 export JUST_LOG := log
+export HOST := "$(hostname)"
 
 @_default:
     just --list
@@ -51,7 +52,6 @@ export JUST_LOG := log
 @clean:
     #!/bin/bash
     dirs_to_clean=(
-        ".benchmarks"
         ".cache"
         ".eggs"
         ".mypy_cache"
@@ -170,19 +170,14 @@ export JUST_LOG := log
 
 # check correct typing at runtime
 [group('test')]
-typeguard *args:
-    @uv run --no-dev --group test --group typeguard pytest --typeguard-packages=src {{ args }}
+@typeguard *args:
+    uv run --no-dev --group test --group typeguard pytest --typeguard-packages=src {{ args }}
 
 # ruff check and format
 [group('style')]
 @ruff:
     ruff check --fix src tests
     ruff format src tests
-
-# # Run pre-commit on all files
-# [group('style')]
-# @pre-commit:
-#     uv run --no-dev --group pre-commit pre-commit run --show-diff-on-failure --color=always --all-files
 
 # Run prek on all files
 [group('style')]
