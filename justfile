@@ -112,13 +112,13 @@ export HOST := "$(hostname)"
 # update tools
 [group('dev')]
 @up-tools:
-    prek autoupdate
-    prek run -a 
+    uv run --group prek prek autoupdate
+    uv run --group prek prek run -a 
 
 # update dependencies
 [group('dev')]
 @up:
-    uv sync --upgrade --all-extras
+    uv sync --upgrade --all-extras --dev 
     prek run -a 
     pytest
 
