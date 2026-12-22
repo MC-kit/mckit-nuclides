@@ -87,7 +87,7 @@ warn_unused_configs = true
 
 [tool.coverage.run]
 source = [ "src" ]
-omit = [ "**/__init__.py", "*_tab.py", "tools/*.py" ]
+omit = [ "**/__init__.py", "tools/*.py" ]
 branch = true
 parallel = true
 [tool.coverage.paths]
