@@ -62,7 +62,9 @@ mypy = [ "mypy>=1.2", "pep8-naming>=0.12.1", "types-setuptools>=80.9.0.20250529"
 prek = [
   "prek>=0.5.12",
 ]
-pylint = [ "pylint", "pylint-per-file-ignores>=3.2.1" ]
+pylint = [
+  "pylint",
+]
 ruff = [ "ruff>=0.0.259" ]
 style = [
   "basedpyright>=1.39.9",
