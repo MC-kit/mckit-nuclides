@@ -124,5 +124,5 @@ def expand_natural_presence(
             isotopic_compositions = NUCLIDES_TABLE_PL.filter(
                 pl.col("atomic_number").eq(z) & pl.col("isotopic_composition").gt(0.0)
             ).select("mass_number", "isotopic_composition")
-            for _a, _ic in isotopic_compositions.iter_rows():  # pyright: ignore[reportAny]
-                yield z, _a, f * _ic
+            for mass_number, isotopic_composition in isotopic_compositions.iter_rows():  # pyright: ignore[reportAny]
+                yield z, mass_number, f * isotopic_composition

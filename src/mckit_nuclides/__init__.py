@@ -6,8 +6,8 @@ Provides information on chemical elements and nuclides as Polars tables.
 from __future__ import annotations
 
 from importlib import metadata as _meta
-from importlib.metadata import PackageNotFoundError, version
 
+from ._version import __version__
 from .abundance import (
     MOLAR_MASS_TABLE,
     convert_to_atomic_fraction,
@@ -38,11 +38,6 @@ from .elements import get_property as get_element_property
 from .nuclides import NUCLIDES_PARQUET, NUCLIDES_TABLE_PL, get_nuclide_mass
 from .nuclides import get_property as get_nuclide_property
 
-try:
-    __version__ = version(__name__)
-except PackageNotFoundError:  # pragma: no cover
-    __version__ = "unknown"
-
 __distribution__ = _meta.distribution(__name__)
 __meta_data__ = __distribution__.metadata
 __author__ = __meta_data__["Author"]
@@ -65,6 +60,7 @@ __all__ = [
     "NUCLIDES_TABLE_PL",
     "SYMBOL_TO_Z",
     "Z_TO_SYMBOL",
+    "__version__",
     "atomic_mass",
     "atomic_number",
     "convert_to_atomic_fraction",

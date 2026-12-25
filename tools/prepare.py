@@ -52,18 +52,18 @@ def _make_elements_table(elements_csv: Path) -> pl.DataFrame:
     )
 
 
-def _split_line(_line: str) -> tuple[str, Any]:
-    _label, _value = map(str.strip, _line.split("="))  # type: str, str
-    _label = _label.lower().replace(" ", "_")
-    value_type = _TYPES.get(_label)
+def _split_line(line: str) -> tuple[str, Any]:
+    label, value = map(str.strip, line.split("="))
+    label = label.lower().replace(" ", "_")
+    value_type = _TYPES.get(label)
     if value_type is not None:
-        if _value:
+        if value:
             # drop uncertainties, so far, there's no use cases for them
-            _value = _value.split("(", 1)[0]
-            _value = value_type(_value)
+            value = value.split("(", 1)[0]
+            value = value_type(value)
         else:
-            _value = value_type()
-    return _label, _value
+            value = value_type()
+    return label, value
 
 
 def _load_nist_file(path: Path) -> dict[str, list[Any]]:
@@ -77,9 +77,9 @@ def _load_nist_file(path: Path) -> dict[str, list[Any]]:
 
     with path.open(encoding="utf-8") as fid:
         for line in fid.readlines():
-            _line = line.strip()
-            if _line and not _line.startswith("#"):
-                label, value = _split_line(_line)
+            stripped_line = line.strip()
+            if stripped_line and not stripped_line.startswith("#"):
+                label, value = _split_line(stripped_line)
                 dst = collector.get(label)
                 if dst is not None:
                     dst.append(value)

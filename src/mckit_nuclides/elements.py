@@ -78,19 +78,20 @@ def get_property(z_or_symbol: int | str, column: str) -> TableValue:
         z_or_symbol: define either by atomic number or symbol
         column: column name in ELEMENTS_TABLE
 
-    Raises
-    ------
-        KeyError: if it cannot find the given element.
-
     Returns
     -------
         The column value for the given element.
+
+    Raises
+    ------
+    KeyError
+        If it cannot find the given element.
     """
-    _z = SYMBOL_TO_Z[z_or_symbol] if isinstance(z_or_symbol, str) else z_or_symbol
+    z = SYMBOL_TO_Z[z_or_symbol] if isinstance(z_or_symbol, str) else z_or_symbol
     try:
         return cast(
             "TableValue",
-            ELEMENTS_TABLE_PL.filter(atomic_number=_z).select(column).item(),
+            ELEMENTS_TABLE_PL.filter(atomic_number=z).select(column).item(),
         )
     except pl.exceptions.ColumnNotFoundError as ex:
         raise KeyError from ex
@@ -135,6 +136,10 @@ def from_molecular_formula(formula: str, *, mass_fraction: bool = False) -> pl.D
         formula: ... H20, C2H5OH, etc.
         mass_fraction: define mass fractions instead of atomic (default)
 
+    Returns
+    -------
+        composition
+
     Examples
     --------
         >>> print(from_molecular_formula("H2O"))
@@ -169,9 +174,6 @@ def from_molecular_formula(formula: str, *, mass_fraction: bool = False) -> pl.D
         │ 8             ┆ 0.888093 │
         └───────────────┴──────────┘
 
-    Returns
-    -------
-        composition
     """
     collector: dict[str, int] = defaultdict(int)
     for m in CHEMICAL_FORMULA_ELEMENT_SPEC.finditer(formula):
